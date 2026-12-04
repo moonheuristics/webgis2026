@@ -40,6 +40,7 @@
       source: new ol.source.TileWMS({
         url:'http://18.216.139.195:8080/geoserver/santee_whole/sef_boundary_100ft/wms',
         params: {'LAYERS': 'santee:sef_boundary_100ft', 'TILED': true},
+        transition: 0
       })
     });
     overlaygroup.getLayers().push(wms1);
