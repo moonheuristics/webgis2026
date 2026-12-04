@@ -12,8 +12,8 @@
     <div id="map" class="map", style = "width:100%; height:100%"></div>
   </body>
   <script>
-    var latitude=0;
-    var longitude=-0;
+    var latitude=42;
+    var longitude=-83;
     var latlong=ol.proj.fromLonLat([longitude,latitude]);
     var zoomLevel=8;
     
@@ -34,6 +34,15 @@
       source: new ol.source.OSM()
     });
     basegroup.getLayers().push(osm);
+
+    var wms1 = new ol.layer.Tile({
+      title: 'santee boundary',
+      source: new ol.source.TileWMS({
+        url:'http://18.216.139.195:8080/geoserver/santee_whole/sef_boundary_100ft/wms',
+        params: {'LAYERS': 'santee:sef_boundary_100ft', 'TILED': true},
+      })
+    });
+    overlaygroup.getLayers().push(wms1);
 
      var map = new ol.Map({
       target: 'map',
