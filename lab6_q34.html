@@ -1,0 +1,53 @@
+<html>
+  <head>
+    <title> Lab 6: Chapter 9 using OpenLayers</title>
+    <script src="https://cdn.jsdelivr.net/npm/ol@v10.2.1/dist/ol.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.2.1/ol.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol-layerswitcher/dist/ol-layerswitcher.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/ol-layerswitcher/dist/ol-layerswitcher.js"></script>
+  </head>
+  <body>
+    <h3> Chapter 9: Bullshit with Extras! Lab 6. </h3>
+    <h4> Alec M.</h4>
+    <div id="map" class="map", style = "width:100%; height:100%"></div>
+  </body>
+  <script>
+    var latitude=0;
+    var longitude=-0;
+    var latlong=ol.proj.fromLonLat([longitude,latitude]);
+    var zoomLevel=8;
+    
+    var basegroup = new ol.layer.Group({
+      'title': 'Base Maps',
+      layers: []
+    });
+
+    var overlaygroup = new ol.layer.Group({
+      'title': 'Overlay',
+      layers:[]
+    });
+    
+    var osm = new ol.layer.Tile({
+      title: 'OpenStreetMap',
+      type: 'base',
+      visible: true,
+      source: new ol.source.OSM()
+    });
+    basegroup.getLayers().push(osm);
+
+     var map = new ol.Map({
+      target: 'map',
+      layers: [basegroup,overlaygroup],
+        view: new ol.View({
+          center: latlong,
+          zoom: zoomLevel
+      })
+    });
+   
+    var layerSwitcher = new ol.control.LayerSwitcher({
+      tipLabel: 'Legend'
+    });
+
+    map.addControl(layerSwitcher);
+  </script>
+</html>
