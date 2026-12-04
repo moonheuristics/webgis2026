@@ -38,7 +38,7 @@
     var wms1 = new ol.layer.Tile({
       title: 'santee boundary',
       source: new ol.source.TileWMS({
-        url:'http://18.216.139.195:8080/geoserver/santee/wfs',
+        url:'http://18.216.139.195:8080/geoserver/santee/wms?service=WMS&version=1.1.0&request=GetMap&layers=santee%3Asef_boundary_100ft&bbox=608656.131727871%2C3665900.5186504675%2C616064.9332359073%2C3672903.723104099&width=768&height=725&srs=EPSG%3A26917&styles=&format=application/openlayers',
         params: {'LAYERS': 'santee:sef_boundary_100ft', 'TILED': true},
         transition: 0
       })
